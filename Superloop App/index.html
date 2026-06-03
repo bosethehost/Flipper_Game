@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Superloop: a rewards and engagement prototype for sustainable bus travel."
+    />
+    <title>Superloop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">S</div>
+          <div>
+            <p class="eyebrow">Superloop</p>
+            <h1>Ride. Earn. Repeat.</h1>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav__item is-active" data-view="dashboard">Home</button>
+          <button class="nav__item" data-view="journeys">Journeys</button>
+          <button class="nav__item" data-view="play">Play</button>
+          <button class="nav__item" data-view="redeem">Redeem</button>
+          <button class="nav__item" data-view="settings">Settings</button>
+        </nav>
+
+        <section class="sidebar-card">
+          <p class="eyebrow">Today</p>
+          <strong id="today-date">Loading…</strong>
+          <p id="next-route" class="muted">Next Superloop route: —</p>
+        </section>
+
+        <section class="sidebar-card mascot-card">
+          <div class="mascot">🐶</div>
+          <div>
+            <strong>Buffy says hi</strong>
+            <p class="muted">Your rewards, your pace, your choice.</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Demo prototype</p>
+            <h2>Welcome back, Indra</h2>
+          </div>
+          <div class="topbar__actions">
+            <button class="ghost-btn" id="theme-toggle" type="button">Toggle theme</button>
+            <button class="primary-btn" id="simulate-journey" type="button">Simulate journey</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <article class="hero-card hero-card--balance">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">SLC balance</p>
+                <h3 id="balance-value">8,240</h3>
+              </div>
+              <span class="pill pill--success">+240 today</span>
+            </div>
+            <p id="balance-copy" class="muted">
+              You’ve earned credits from 18 journeys and 3 games.
+            </p>
+            <div class="inline-stats">
+              <div>
+                <span class="inline-stats__label">This week</span>
+                <strong id="week-credit">1,020</strong>
+              </div>
+              <div>
+                <span class="inline-stats__label">All time</span>
+                <strong id="lifetime-credit">8,240</strong>
+              </div>
+              <div>
+                <span class="inline-stats__label">Pending</span>
+                <strong id="pending-credit">120</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-card hero-card--impact">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Impact</p>
+                <h3 id="impact-value">1.92t CO₂</h3>
+              </div>
+              <span class="pill pill--neutral">Estimated</span>
+            </div>
+            <p class="muted" id="impact-copy">
+              Estimated from 6,340 km travelled on eligible routes.
+            </p>
+            <div class="impact-grid">
+              <div class="metric">
+                <span>Tree equivalent</span>
+                <strong>94</strong>
+              </div>
+              <div class="metric">
+                <span>Journeys</span>
+                <strong id="journey-count">18</strong>
+              </div>
+              <div class="metric">
+                <span>Games won</span>
+                <strong id="games-won">3</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-card hero-card--next">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Next reward</p>
+                <h3>Game invite</h3>
+              </div>
+              <span class="pill pill--accent">On bus</span>
+            </div>
+            <p class="muted">
+              6 passengers are ready for a 5-minute quiz on Route S1.
+            </p>
+            <button class="primary-btn" id="open-invite" type="button">Join lobby</button>
+          </article>
+        </section>
+
+        <div class="views">
+          <section class="view is-active" data-view-panel="dashboard">
+            <div class="panel-grid">
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Recent activity</p>
+                    <h3>Latest credits and actions</h3>
+                  </div>
+                </div>
+                <div id="activity-feed" class="stack"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Quick actions</p>
+                    <h3>What do you want to do next?</h3>
+                  </div>
+                </div>
+                <div class="action-grid">
+                  <button class="action-card" data-action="add-journey">
+                    <strong>Credit journey</strong>
+                    <span>Simulate a valid bus trip.</span>
+                  </button>
+                  <button class="action-card" data-view="play">
+                    <strong>Play a game</strong>
+                    <span>Open the on-bus lobby.</span>
+                  </button>
+                  <button class="action-card" data-view="redeem">
+                    <strong>Redeem SLC</strong>
+                    <span>Cash, voucher, or charity.</span>
+                  </button>
+                  <button class="action-card" data-view="settings">
+                    <strong>Privacy & settings</strong>
+                    <span>Adjust preferences and theme.</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" data-view-panel="journeys">
+            <article class="panel">
+              <div class="section-heading section-heading--split">
+                <div>
+                  <p class="eyebrow">Journey history</p>
+                  <h3>Trips, rewards, and estimated impact</h3>
+                </div>
+                <div class="filter-row">
+                  <button class="chip is-active" data-filter="all">All</button>
+                  <button class="chip" data-filter="S1">S1</button>
+                  <button class="chip" data-filter="S2">S2</button>
+                  <button class="chip" data-filter="S3">S3</button>
+                </div>
+              </div>
+              <div class="table" id="journey-list"></div>
+            </article>
+          </section>
+
+          <section class="view" data-view-panel="play">
+            <div class="panel-grid panel-grid--wide">
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Lobby</p>
+                    <h3>Route S1 game invite</h3>
+                  </div>
+                  <span class="pill pill--accent" id="lobby-status">Waiting</span>
+                </div>
+                <p class="muted">
+                  Optional, opt-in, and short. Join only when you’re on an eligible route.
+                </p>
+                <div class="participant-row" id="participant-row"></div>
+                <div class="lobby-actions">
+                  <button class="primary-btn" id="join-game" type="button">Join game</button>
+                  <button class="ghost-btn" id="skip-game" type="button">Skip</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Mini game</p>
+                    <h3>London facts quiz</h3>
+                  </div>
+                  <span class="pill" id="game-progress">0 / 3</span>
+                </div>
+                <div id="quiz-area" class="quiz-area"></div>
+                <div class="results-card" id="results-card">
+                  <strong>Results preview</strong>
+                  <p class="muted">Finish the quiz to earn your game bonus and receipt.</p>
+                  <div class="results-grid">
+                    <div>
+                      <span>Base score</span>
+                      <strong id="base-score">0</strong>
+                    </div>
+                    <div>
+                      <span>Accuracy bonus</span>
+                      <strong id="accuracy-bonus">0</strong>
+                    </div>
+                    <div>
+                      <span>Total bonus</span>
+                      <strong id="total-game-bonus">0 SLC</strong>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" data-view-panel="redeem">
+            <div class="panel-grid panel-grid--wide">
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Redeem</p>
+                    <h3>Turn SLC into real-world value</h3>
+                  </div>
+                </div>
+                <div class="tab-row" role="tablist" aria-label="Redemption type">
+                  <button class="chip is-active" data-redeem-type="cash" role="tab">Cash</button>
+                  <button class="chip" data-redeem-type="voucher" role="tab">Vouchers</button>
+                  <button class="chip" data-redeem-type="charity" role="tab">Charity</button>
+                </div>
+                <div class="redeem-form">
+                  <label>
+                    Amount in SLC
+                    <input id="redeem-amount" type="number" min="1000" step="100" value="1000" />
+                  </label>
+                  <div class="conversion-card" id="conversion-card"></div>
+                  <button class="primary-btn" id="confirm-redeem" type="button">Confirm redemption</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Ledger</p>
+                    <h3>Recent redemptions</h3>
+                  </div>
+                </div>
+                <div id="redemption-list" class="stack"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" data-view-panel="settings">
+            <article class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Settings</p>
+                  <h3>Privacy, appearance, and notifications</h3>
+                </div>
+              </div>
+
+              <div class="settings-grid">
+                <label class="toggle-card">
+                  <span>
+                    <strong>Rewards tracking</strong>
+                    <small>Needed for credits and journey history</small>
+                  </span>
+                  <input type="checkbox" id="toggle-tracking" />
+                </label>
+                <label class="toggle-card">
+                  <span>
+                    <strong>Social features</strong>
+                    <small>Invites and chat during active games</small>
+                  </span>
+                  <input type="checkbox" id="toggle-social" />
+                </label>
+                <label class="toggle-card">
+                  <span>
+                    <strong>Analytics</strong>
+                    <small>Service improvement only</small>
+                  </span>
+                  <input type="checkbox" id="toggle-analytics" />
+                </label>
+                <label class="toggle-card">
+                  <span>
+                    <strong>Reduced motion</strong>
+                    <small>Minimise transitions and motion</small>
+                  </span>
+                  <input type="checkbox" id="toggle-motion" />
+                </label>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="invite-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Buffy invite</p>
+            <h3 id="invite-title">You’ve been invited to play</h3>
+          </div>
+          <button class="icon-btn" id="close-invite" type="button" aria-label="Close invite">✕</button>
+        </div>
+        <p class="muted">
+          This is an optional 5-minute quiz. Join if you want a little fun during the ride.
+        </p>
+        <div class="invite-summary">
+          <div>
+            <span>Route</span>
+            <strong>S1</strong>
+          </div>
+          <div>
+            <span>Players</span>
+            <strong>6</strong>
+          </div>
+          <div>
+            <span>Reward</span>
+            <strong>+120 SLC</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="later-invite" type="button">Remind me later</button>
+          <button class="primary-btn" id="accept-invite" type="button">Join now</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
